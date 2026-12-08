@@ -50,7 +50,7 @@ question, the usual trap, and what to do. Use it as a review aid, not as a ruleb
 - Trap: a check-then-insert such as "is the booking slot free?" under snapshot isolation.
 
 ## 8. Distributed calls: what if the answer never comes?
-- A timeout cannot tell a dead node from a slow one or a lost reply.
+- A timeout alone cannot show whether the peer crashed, is busy, or only the reply got lost.
 - Do not order events by wall clocks across machines. Use logical counters or a single sequencing point.
 - A process can pause (garbage collection, VM stall) after taking a lock. Any lock or lease needs a fencing token the storage layer checks.
 - Make operations idempotent: attach a request id and store it with the result.
